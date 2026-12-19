@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "honest-agent"
+version = "0.1.0"
+description = "The seatbelt for AI agents. No proof, no action."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Honest Agent contributors"}]
+
+[project.scripts]
+honest = "honest.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["honest*"]

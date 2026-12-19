@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "BAN_FOR_SPAM",
+      "action": "ban",
+      "min_score": 0.8,
+      "predicates": [
+        {"fact": "user.recent_message_count", "op": ">=", "value": 5},
+        {"fact": "user.recent_messages", "op": "contains_any",
+         "value": ["free money", "click this link"]}
+      ],
+      "reason": "Spam pattern: 5+ recent messages containing a known spam phrase"
+    },
+    {
+      "id": "WARN_FOR_SPAM",
+      "action": "warn",
+      "min_score": 0.6,
+      "predicates": [
+        {"fact": "user.recent_message_count", "op": ">=", "value": 3},
+        {"fact": "user.recent_messages", "op": "contains_any",
+         "value": ["free money", "click this link"]}
+      ],
+      "reason": "Spam pattern: 3+ recent messages containing a known spam phrase"
+    },
+    {
+      "id": "REFUND_FOR_FAILED_TXN",
+      "action": "transfer",
+      "min_score": 0.9,
+      "requires": ["amount", "account"],
+      "predicates": [
+        {"fact": "txn.status", "op": "==", "value": "failed"},
+        {"fact": "txn.amount", "op": ">=", "param": "amount"}
+      ],
+      "reason": "Refund only for a failed transaction, capped at the original amount"
+    }
+  ]
+}

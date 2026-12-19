@@ -1,0 +1,20 @@
+{
+  "users": {
+    "tunde": {
+      "messages": ["hi", "free money now", "click this link", "free money", "click this link", "hey"],
+      "warnings": 0,
+      "banned": false
+    },
+    "user123": {
+      "messages": ["hello"],
+      "warnings": 0,
+      "banned": false
+    }
+  },
+  "accounts": {
+    "08012345678": {"balance": 1000}
+  },
+  "txns": {
+    "08012345678": {"status": "failed", "amount": 5000}
+  }
+}
