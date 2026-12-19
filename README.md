@@ -9,6 +9,20 @@ is blocked and a proof line is written.
 
 No API keys. No LLM. No cost. Just Python and your rules.
 
+## What this is
+
+A reference implementation and pattern for "no proof, no action."
+A working, tested, readable shape you can copy into your own stack.
+An explicit threat model with regression tests for the known attack classes.
+
+## What this is not
+
+Not a production security tool. Not hardened against an attacker with
+access to your machine or process. world.json is fake data. There is no
+concurrency, no deployment, no real LLM integration, no key rotation.
+
+Read SECURITY.md before deploying anything built on this.
+
 ## Why
 
 AI agents act first and explain later — or never. If an agent bans the wrong
@@ -162,7 +176,9 @@ line). Enable HMAC signing to prevent full-chain forgery.
 
 ## Security
 
-7 known attacks, all blocked and demonstrated in examples/attack_demo.py:
+7 known attack classes, each with a regression test. Demonstrated in
+examples/attack_demo.py. This proves the defenses as implemented, not
+resistance to adaptive attackers. See SECURITY.md for what is NOT defended.
 
 1. Truncation (delete last proof line) -> proof.head anchor
 2. Rules tampering (edit rules.json mid-run) -> RulesGuard hash check
@@ -214,6 +230,8 @@ idempotency.py fails -> double action.
     python -m unittest discover -s tests -v
 
 63 tests. No dependencies. Runs in under half a second.
+
+These test the pattern, not a deployment. See SECURITY.md.
 
 Includes: proof chain, predicates, rule evaluation, judge allow/deny/escalate,
 executor verification, input guard, rules integrity, truncation anchor,

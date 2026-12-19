@@ -15,6 +15,10 @@ Honest Agent assumes:
 
 ## What is defended
 
+These tests prove the defenses as implemented. They do not prove
+resistance to adaptive attackers, and they do not cover concurrency,
+deployment, or process separation. See "What is NOT defended" below.
+
 | # | Attack | Defense |
 |---|--------|---------|
 | 1 | **Truncation** — delete last proof line | `proof.head` anchor; ProofLog refuses to load if anchor is not in chain |
