@@ -40,7 +40,7 @@ Honest Agent makes the agent prove itself *before* it acts.
 
 ## Quickstart
 
-    git clone https://github.com/<you>/honest-agent
+    git clone https://github.com/Rasheed990/Honest-Agent
     cd honest-agent
 
     python -m honest rules
